@@ -22,15 +22,15 @@
         <div class="person">
             <img src="/img/testudo.jpg" alt=":(" />
             <div class="bio">
-                Dani Barker<br />Section(s): 0602, 0701, 0803<br />
+                Dani Barker<br />Section(s): 0302, 0602, 0701, 0803<br />
             </div>
         </div>
-        <div class="person">
+        <!-- <div class="person">
             <img src="/img/testudo.jpg" alt=":(" />
             <div class="bio">
                 Brian Beaudoin<br />Section(s): 0302<br />
             </div>
-        </div>
+        </div> -->
 
         <div class="person">
             <img src="/img/testudo.jpg" alt=":(" />
@@ -266,9 +266,9 @@
         </div>
 
         <div class="person">
-            <img src="/img/Enes Pictures/Trey Roberts.png" alt=":(" />
+            <img src="/img/Enes Pictures/James Roberts.png" alt=":(" />
             <div class="bio">
-                James Roberts<br />Section: 0603
+                Trey Roberts<br />Section: 0603
             </div>
         </div>
 
