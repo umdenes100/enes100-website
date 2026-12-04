@@ -125,6 +125,14 @@
         <ul>
             <li>
                 <div class="dropdown">
+                    <button class="dropbtn">Showcase</button>
+                    <div class="dropdown-content">
+                        <a href="/showcase">Leaderboard</a>
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="dropdown">
                     <button class="dropbtn">Student Tools</button>
                     <div class="dropdown-content">
                         <a href="/tools/machinelearning">Machine Learning</a>
