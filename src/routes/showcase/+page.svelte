@@ -50,7 +50,7 @@
 </svelte:head>
 
 <div class="text">
-	<h1>Showcase <span>Leaderboard</span></h1>
+	<h1>Showcase Leaderboard<span></span></h1>
 
 	<!-- Status line: live / last updated / problem -->
 	<p class="status" aria-live="polite">
@@ -76,7 +76,7 @@
 
 	<!-- Awards: hidden until SHOW_AWARDS is set to true in awards.ts -->
 	{#if SHOW_AWARDS}
-		<h1 class="awards-title">Award <span>Winners</span></h1>
+		<h1 class="awards-title">Award Winners<span></span></h1>
 		<div class="awards">
 			{#each AWARDS as a}
 				<div class="award">
@@ -164,16 +164,17 @@
 
 	.awards {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
 		gap: 30px;
 		margin-top: 20px;
 	}
 
 	.award {
-		background-color: white;
-		color: black;
+		background-color: 121b21;
+		/* background-color: rgba(255, 255, 255, 0.15); */
+		color: white;
 		padding: 20px 30px;
-		outline: 2px solid white;
+		outline: 2px solid #ffd200;
 		outline-offset: 10px;
 	}
 
