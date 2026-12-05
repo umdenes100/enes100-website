@@ -1,4 +1,5 @@
 <script lang="ts">
+    import SplashPopup from "$lib/SplashPopup.svelte";
     import { onMount } from "svelte";
 
     let status_1116 = "???",
@@ -404,6 +405,8 @@
     <title>Enes100 Website</title>
 </svelte:head>
 
+<SplashPopup />
+
 <div>
     <div class="page_title">
         <h1>ENES 100</h1>
@@ -462,7 +465,7 @@
                 </li>
             </ul>
             <h2>Announcements</h2>
-            <h4>None for now!</h4>
+            <h4>Good luck on MS7!</h4>
             </div>
         </div>
     </div>
