@@ -51,7 +51,7 @@ Hide/show controlled by SHOW_SPLASH -->
         <div class="box" role="dialog" aria-modal="true" aria-labelledby="splash-title">
             <button class="close" bind:this={closeButton} on:click={close} aria-label="Close">✕</button>
             <h2 id="splash-title">Are You Ready?<span></span></h2>
-            <p>It's almost showcase time! Stop by the labs from 9am-4:30pm on 12/11 to view the highest-scoring OTVs from all 23 sections. Mission and design awards will be announced at the end!</p>
+            <p>It's almost showcase time! Stop by the labs from 10am-2pm on 12/11 to view the highest-scoring OTVs from all 23 sections. Mission and design awards will be announced at the end!</p>
             <a class="action" href="/showcase" on:click={close}>View the Leaderboard</a>
         </div>
     </div>
