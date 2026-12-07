@@ -26,23 +26,31 @@ function tidy(name: string): string {
 }
 
 export function buildBoards(runs: Run[], missionOrder: string[]): Board[] {
-	// Keep best score
-	type Best = { mission: string; team: string; score: number };
-	const bestByTeam = new Map<string, Best>();
+	// Collect score from each run for each team
+	type TeamRuns = { mission: string; team: string; scores: number[] };
+	const runsByTeam = new Map<string, TeamRuns>();
 
 	for (const run of runs) {
 		const key = normalize(run.mission) + '|' + normalize(run.team);
-		const current = bestByTeam.get(key);
+		const current = runsByTeam.get(key);
 		if (!current) {
-			bestByTeam.set(key, { mission: tidy(run.mission), team: tidy(run.team), score: run.score });
-		} else if (run.score > current.score) {
-			current.score = run.score;
+			runsByTeam.set(key, { mission: tidy(run.mission), team: tidy(run.team), scores: [run.score] });
+		} else {
+			current.scores.push(run.score);
 		}
 	}
 
+	// Average top two runs for team score
+	type Best = { mission: string; team: string; score: number };
+	const scoredTeams: Best[] = [...runsByTeam.values()].map((t) => ({
+		mission: t.mission,
+		team: t.team,
+		score: averageOfTopTwo(t.scores)
+	}));
+
 	// Group by mission
 	const teamsByMission = new Map<string, Best[]>();
-	for (const best of bestByTeam.values()) {
+	for (const best of scoredTeams) {
 		const key = normalize(best.mission);
 		if (!teamsByMission.has(key)) teamsByMission.set(key, []);
 		teamsByMission.get(key)!.push(best);
@@ -67,6 +75,12 @@ export function buildBoards(runs: Run[], missionOrder: string[]): Board[] {
 	}
 
 	return boards;
+}
+
+// Average of the two highest scores
+export function averageOfTopTwo(scores: number[]): number {
+	const topTwo = [...scores].sort((a, b) => b - a).slice(0, 2);
+	return topTwo.reduce((sum, s) => sum + s, 0) / topTwo.length;
 }
 
 // Sorts teams by score
