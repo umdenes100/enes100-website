@@ -76,6 +76,7 @@ Individual leaderboard setup -->
 		height: 40px;
 		position: sticky;
 		top: 0;
+		z-index: 1; /* keep the header above the rows (incl. the faded "/ 120") as they scroll under it */
 		background-color: #121b21;
 		font-size: 14px;
 		text-transform: uppercase;
