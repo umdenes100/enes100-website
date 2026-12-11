@@ -170,12 +170,13 @@
 	}
 
 	.award {
-		background-color: 121b21;
+		background-color: #121b21;
 		/* background-color: rgba(255, 255, 255, 0.15); */
 		color: white;
 		padding: 20px 30px;
 		outline: 2px solid #ffd200;
 		outline-offset: 10px;
+		text-align: center;
 	}
 
 	.award h2 {
@@ -188,5 +189,6 @@
 	.award p {
 		margin: 0;
 		font-size: 22px;
+		white-space: pre-line; /* makes \n in awards.ts start a new line */
 	}
 </style>
